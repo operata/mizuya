@@ -1,9 +1,5 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended"
-  ],
-  "semanticCommits": "enabled",
   "lockFileMaintenance": {
     "enabled": true
   },
@@ -38,8 +34,9 @@
       "semanticCommitType": "feat"
     },
     {
-      "description": "bump hk in mise.toml and the Pkl files in one PR",
+      "description": "bump hk in mise.toml and the Pkl files in one PR. Non-major hk bumps already land together in the org's routine group.",
       "matchPackageNames": ["hk", "jdx/hk"],
+      "matchUpdateTypes": ["major"],
       "groupName": "hk"
     }
   ]
