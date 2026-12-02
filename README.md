@@ -5,6 +5,17 @@ submodule: a base [hk](https://github.com/jdx/hk) lint/hook config, distributed 
 [Pkl](https://pkl-lang.org) package, and a base [mise](https://mise.jdx.dev) toolchain
 plus lint tasks.
 
+On top of the base, a repo can opt into any of these [stack packs](#stack-packs):
+
+- `docker`: hadolint.
+- `github-actions`: jactionlint.
+- `go`: golangci-lint, go mod tidy. govulncheck is pinned as a tool but left for you to
+  wire into your own task, same as other Go repos in Operata.
+- `kubernetes`: kubeconform, plus helm lint and kubeconform over each chart's rendered
+  manifests. flux2 is pinned as a tool.
+- `python`: ruff, ruff format, ty. uv is pinned as a tool.
+- `terraform`: terraform fmt/validate, tflint. trivy is pinned as a tool.
+
 Releases are tagged `v<version>`; see [`CHANGELOG.md`](CHANGELOG.md) for what changed in
 each one.
 
@@ -37,7 +48,7 @@ in only the ones your repo needs; spread a fragment's `steps` into your own `hk.
 
 ```pkl
 amends "package://github.com/operata/mizuya/releases/download/v0.1.0/mizuya@0.1.0#/hk/base.pkl"
-import "package://github.com/operata/mizuya/releases/download/v0.1.0/mizuya@0.1.0#/hk/github-actions.pkl" as GithubActions
+import "package://github.com/operata/mizuya/releases/download/v0.1.0/mizuya@0.1.0#/github-actions/hk.pkl" as GithubActions
 
 steps {
   ...GithubActions.steps
@@ -46,21 +57,18 @@ steps {
 
 ```toml
 include = [
-  "git::https://github.com/operata/mizuya.git//mise/github-actions.toml?ref=v0.1.0",
+  "git::https://github.com/operata/mizuya.git//github-actions/mise.toml?ref=v0.1.0",
 ]
 ```
 
-A fragment may tag a slow/network-heavy step with `profiles = List("slow")` (see
-`hk/go.pkl`'s full-ruleset `golangci-lint` step); `hk check`/`hk fix` skip those by
-default, `hk check --slow`/`HK_PROFILE=slow` runs them. The shared `lint:check`/
-`lint:fix` tasks (see below) already pass `--slow`, so nothing extra is needed to run
-them via `mise run lint:check`.
+Slow steps:
 
-Available stacks: `github-actions` (jactionlint), `go` (golangci-lint, go mod tidy —
-govulncheck is pinned as a tool but left for you to wire into your own task, same as
-other Go repos in Operata), `docker` (hadolint), `kubernetes` (kubeconform; helm and
-flux2 pinned as tools), `terraform` (terraform fmt/validate, tflint; trivy pinned as
-a tool).
+- A fragment may tag a slow or network-heavy step with `profiles = List("slow")`, eg:
+  the full-ruleset `golangci-lint` step in `go/hk.pkl`.
+- `hk check` and `hk fix` skip those steps by default.
+- `hk check --slow` (or `HK_PROFILE=slow`) runs them.
+- The shared `lint:check`/`lint:fix` tasks (see below) already pass `--slow`, so
+  `mise run lint:check` runs them with nothing extra.
 
 ### mise config + tasks
 
