@@ -3,6 +3,11 @@ include = ["github-actions/mise.toml"]
 [task_config]
 includes = ["./tasks"]
 
+# Defined here, not in ./tasks: consuming repos include ./tasks, and this task only makes sense in this repo.
+[tasks.test]
+description = "Check each stack loads cleanly on top of the base hk config"
+run = "pkl test tests/*/test.pkl"
+
 [settings]
 lockfile = true
 
