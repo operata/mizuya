@@ -1,0 +1,8 @@
+// A repo that uses the base config plus the kubernetes stack, as the README describes.
+amends "../../hk/base.pkl"
+
+import "../../kubernetes/hk.pkl" as Kubernetes
+
+steps {
+  ...Kubernetes.steps
+}

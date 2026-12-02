@@ -25,6 +25,7 @@ package {
     "mise.*"
     "mise/**"
     "tasks/**"
+    "tests/**"
     "knope.toml"
     "CHANGELOG.md"
   }

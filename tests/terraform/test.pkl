@@ -1,0 +1,17 @@
+amends "pkl:test"
+
+import "../../hk/base.pkl" as Base
+import "../../terraform/hk.pkl" as Terraform
+import "consumer.pkl"
+
+facts {
+  ["keeps every base step"] {
+    Base.steps.keys.every((k) -> consumer.steps.containsKey(k))
+  }
+  ["adds every terraform step"] {
+    Terraform.steps.toMap().keys.every((k) -> consumer.steps.containsKey(k))
+  }
+  ["renders a complete hk config"] {
+    !consumer.output.text.isEmpty
+  }
+}
