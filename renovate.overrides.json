@@ -32,12 +32,6 @@
       "matchManagers": ["mise"],
       "matchUpdateTypes": ["minor", "major"],
       "semanticCommitType": "feat"
-    },
-    {
-      "description": "bump hk in mise.toml and the Pkl files in one PR. Non-major hk bumps already land together in the org's routine group.",
-      "matchPackageNames": ["hk", "jdx/hk"],
-      "matchUpdateTypes": ["major"],
-      "groupName": "hk"
     }
   ]
 }
