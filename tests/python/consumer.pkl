@@ -1,0 +1,8 @@
+// A repo that uses the base config plus the python stack, as the README describes.
+amends "../../hk/base.pkl"
+
+import "../../python/hk.pkl" as Python
+
+steps {
+  ...Python.steps
+}
