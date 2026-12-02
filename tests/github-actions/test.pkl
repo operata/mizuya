@@ -1,0 +1,17 @@
+amends "pkl:test"
+
+import "../../github-actions/hk.pkl" as GithubActions
+import "../../hk/base.pkl" as Base
+import "consumer.pkl"
+
+facts {
+  ["keeps every base step"] {
+    Base.steps.keys.every((k) -> consumer.steps.containsKey(k))
+  }
+  ["adds every github-actions step"] {
+    GithubActions.steps.toMap().keys.every((k) -> consumer.steps.containsKey(k))
+  }
+  ["renders a complete hk config"] {
+    !consumer.output.text.isEmpty
+  }
+}
