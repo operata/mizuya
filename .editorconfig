@@ -1,0 +1,33 @@
+# top-most EditorConfig file
+root = true
+
+[*]
+indent_style = space
+indent_size = 2
+charset = utf-8
+end_of_line = lf
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.go]
+indent_style = unset
+indent_size = unset
+
+[go.{mod,work,work.sum,sum}]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+indent_style = unset
+indent_size = unset
+
+[*.md]
+indent_size = unset
+trim_trailing_whitespace = false
+eclint_indent_style = unset
+
+[*.{js,ts,tsx,scss}]
+quote_type = single
+
+[Makefile]
+indent_style = tab
