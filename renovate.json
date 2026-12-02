@@ -1,0 +1,6 @@
+{
+  "extends": [
+    "local>operata/.github-private",
+    "local>operata/mizuya:renovate.overrides"
+  ]
+}
