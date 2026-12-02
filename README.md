@@ -104,6 +104,12 @@ mise run lint:check  # check
 mise run lint:fix     # auto-fix
 ```
 
+Each stack has a sample consumer under `tests/`, checked with `pkl test`:
+
+```sh
+mise run test
+```
+
 ## Releases
 
 Versioning and the `CHANGELOG.md` are managed by [knope](https://knope.tech) from
