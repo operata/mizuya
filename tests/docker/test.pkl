@@ -1,0 +1,17 @@
+amends "pkl:test"
+
+import "../../docker/hk.pkl" as Docker
+import "../../hk/base.pkl" as Base
+import "consumer.pkl"
+
+facts {
+  ["keeps every base step"] {
+    Base.steps.keys.every((k) -> consumer.steps.containsKey(k))
+  }
+  ["adds every docker step"] {
+    Docker.steps.toMap().keys.every((k) -> consumer.steps.containsKey(k))
+  }
+  ["renders a complete hk config"] {
+    !consumer.output.text.isEmpty
+  }
+}

@@ -1,0 +1,8 @@
+// A repo that uses the base config plus the docker stack, as the README describes.
+amends "../../hk/base.pkl"
+
+import "../../docker/hk.pkl" as Docker
+
+steps {
+  ...Docker.steps
+}
