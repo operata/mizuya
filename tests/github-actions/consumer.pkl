@@ -1,0 +1,8 @@
+// A repo that uses the base config plus the github-actions stack, as the README describes.
+amends "../../hk/base.pkl"
+
+import "../../github-actions/hk.pkl" as GithubActions
+
+steps {
+  ...GithubActions.steps
+}
