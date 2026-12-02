@@ -1,0 +1,8 @@
+// A repo that uses the base config plus the go stack, as the README describes.
+amends "../../hk/base.pkl"
+
+import "../../go/hk.pkl" as Go
+
+steps {
+  ...Go.steps
+}
