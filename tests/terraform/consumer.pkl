@@ -1,0 +1,8 @@
+// A repo that uses the base config plus the terraform stack, as the README describes.
+amends "../../hk/base.pkl"
+
+import "../../terraform/hk.pkl" as Terraform
+
+steps {
+  ...Terraform.steps
+}
