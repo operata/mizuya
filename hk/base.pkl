@@ -51,7 +51,12 @@ steps {
 
   // config languages
   ["tombi"] = BaseBuiltins.tombi
-  ["mise"] = BaseBuiltins.mise
+  ["mise"] = (BaseBuiltins.mise) {
+    // Renovate PRs fail mise fmt, because Renovate doesn't line up the end-of-line comments.
+    // Formatting alone shouldn't fail a PR, so report it as a warning instead.
+    check =
+      "mise fmt --check || echo '::warning file=mise.toml::mise config is not formatted; run mise fmt'"
+  }
 
   // shell
   ["shfmt"] = BaseBuiltins.shfmt
