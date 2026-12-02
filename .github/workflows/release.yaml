@@ -2,19 +2,23 @@ name: Release
 # When the Knope "release" PR is merged into main, create the GitHub release
 # and the v* tag. The tag push then triggers push-artifact.yaml, which builds
 # and uploads the Pkl package.
+
 on:
   pull_request:
     types: [closed]
     branches: [main]
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
+
 # Least privilege for the default token: it only checks the repo out (read).
 # The release itself is created with the minted operata-release-bot App token
 # below, so the tag it creates triggers push-artifact.yaml. A tag created with
 # the default GITHUB_TOKEN would NOT trigger that downstream workflow.
 permissions:
   contents: read
+
 jobs:
   release:
     if: github.head_ref == 'release' && github.event.pull_request.merged == true
@@ -31,15 +35,18 @@ jobs:
           repositories: ${{ github.repository }}
           permission-contents: write
           permission-metadata: read
+
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
+
       - name: Install mise
-        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92  # v5
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92  # v5.5.0
         with:
           cache: false
+
       - name: Create release and tag
         run: knope release --verbose
         env:
