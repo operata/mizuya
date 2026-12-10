@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0-beta.0 (2026-12-10)
+
+### Breaking Changes
+
+- upgrade tool dependencies (#114)
+
+### Features
+
+- update dependency ty to v1 (#105)
+
 ## 0.3.2 (2026-12-03)
 
 ### Features
