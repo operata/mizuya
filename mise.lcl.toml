@@ -13,7 +13,7 @@ lockfile = true
 
 [tools]
 pkl = "0.33.1"
-jactionlint = "v2.7.0"
+jactionlint = "2.7.1"
 
 [tools."github:knope-dev/knope"]
 version = "v0.24.0"
