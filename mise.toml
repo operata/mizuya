@@ -1,4 +1,4 @@
-min_version = "2026.11.4"
+min_version = "2026.12.4"
 
 [tools]
 editorconfig-checker = "4.0.2"                        # checks files follow .editorconfig
