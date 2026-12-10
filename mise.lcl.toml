@@ -6,14 +6,14 @@ includes = ["./tasks"]
 # Defined here, not in ./tasks: consuming repos include ./tasks, and this task only makes sense in this repo.
 [tasks.test]
 description = "Check each stack loads cleanly on top of the base hk config"
-run = "pkl test tests/*/test.pkl"
+run = "pkl test --external-module-reader hk='hk read' --allowed-modules 'hk:,file:,pkl:,package:,https:,projectpackage:,modulepath:' tests/*/test.pkl"
 
 [settings]
 lockfile = true
 
 [tools]
 pkl = "0.33.1"
-jactionlint = "v2.7.0"
+jactionlint = "2.7.1"
 
 [tools."github:knope-dev/knope"]
 version = "v0.24.0"
