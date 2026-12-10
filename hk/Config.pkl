@@ -1,2 +1,1 @@
-/// The one place the hk version is pinned for configs (`hk/Builtins.pkl` pins it for builtins); keep them in lockstep.
 amends "hk:/Config.pkl"

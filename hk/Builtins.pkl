@@ -1,2 +1,1 @@
-/// Keep this version in lockstep with the `Config.pkl` version in `hk/Config.pkl`.
 amends "hk:/Builtins.pkl"
