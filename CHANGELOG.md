@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 (2026-12-16)
+
+### Breaking Changes
+
+- upgrade tool dependencies (#114)
+
+### Features
+
+- update dependency ty to v1 (#105)
+- bump mise-pinned tool versions (#115)
+- upgrade hk to 2.17.0 (#116)
+
 ## 0.3.2 (2026-12-03)
 
 ### Features
